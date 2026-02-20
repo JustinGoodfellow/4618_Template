@@ -9,11 +9,16 @@ public:
 	~CPong();
 private:
 	cv::Point _gui;
-	cv::Point2f _ball;
-	cv::Point2f _velocity;
+	cv::Point _ball;
+	cv::Point _velocity;
+	int _radius;
 	float _input;
 	int _paddle1;
 	int _paddle2;
+	cv::Size _paddle_size;
+	float _fps;
+	int _framecount;
+	std::chrono::high_resolution_clock::time_point _lastframe;
 	void gpio(void);
 	void update(void);
 	void draw(void);

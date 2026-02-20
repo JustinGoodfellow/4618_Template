@@ -130,7 +130,8 @@ void CSketch::draw(void)
 		cvui::context("Etch-a-Sketch");
 		if (cvui::button(_canvas, _xgui, _ygui, "Reset"))
 		{
-			_canvas = cv::Mat::zeros(_canvas.size(), CV_8UC3);
+			//_canvas = cv::Mat::zeros(_canvas.size(), CV_8UC3);
+			_reset = 1;
 		}
 		cvui::context("Etch-a-Sketch");
 		if (cvui::button(_canvas, _xgui, _ygui + 40, "Exit"))

@@ -24,6 +24,7 @@
 #include "CControl.h"
 #include "CBase4618.h"
 #include "CSketch.h"
+#include "CPong.h"
 
 // Must include Windows.h after Winsock2.h, so Serial must be included after Client/Server
 #include "Serial.h" 
@@ -481,21 +482,8 @@ void lab4()
 ////////////////////////////////////////////////////////////////
 void lab5()
 {
-    CControl control;
-	control.init_com(3);
-    while (1)
-    {
-        int x, y, z;
-		control.get_data(ANALOG, ACC_X_CHAN, x);
-		control.get_data(ANALOG, ACC_Y_CHAN, y);
-		control.get_data(ANALOG, ACC_Z_CHAN, z);
-        std::cout << "\nACC TEST: X=" << x << " Y=" << y << " Z=" << z;
-        if (kbhit())
-        {
-            _getch();
-            break;
-		}
-    }
+    CPong pong(cv::Size(1280, 720), 3);
+    pong.run();
 }
 
 ////////////////////////////////////////////////////////////////
