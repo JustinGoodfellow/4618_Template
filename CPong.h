@@ -11,6 +11,7 @@ private:
 	cv::Point _gui;
 	cv::Point _ball;
 	cv::Point _velocity;
+	int _velocity_mult;
 	int _radius;
 	float _input;
 	int _paddle1;
