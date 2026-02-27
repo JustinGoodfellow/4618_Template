@@ -1,0 +1,53 @@
+\doxysection{CControl.\+h}
+\hypertarget{_c_control_8h_source}{}\label{_c_control_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}Serial.h"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ JOYX\_CHAN\ 11}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ JOYY\_CHAN\ 4}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ BUTTON1\_CHAN\ 33}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ BUTTON2\_CHAN\ 32}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ GRN\_LED\_CHAN\ 38}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ BLU\_LED\_CHAN\ 37}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ RED\_LED\_CHAN\ 39}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ ACC\_X\_CHAN\ 5}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ ACC\_Y\_CHAN\ 6}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ ACC\_Z\_CHAN\ 7}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ SERVO\_CHAN\ 0}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ SERVO\_MIN\_ANGLE\ 1}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ SERVO\_MAX\_ANGLE\ 180}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{enum}\ type\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ DIGITAL\ =\ 0,}
+\DoxyCodeLine{00021\ \ \ \ \ ANALOG\ =\ 1,}
+\DoxyCodeLine{00022\ \ \ \ \ SERVO\ =\ 2}
+\DoxyCodeLine{00023\ \};}
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }CControl\ \{}
+\DoxyCodeLine{00034\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00035\ \ \ \ \ \doxymbox{\hyperlink{class_serial}{Serial}}\ \doxymbox{\hyperlink{class_c_control_aef87fbcfdcd323b1fdcf41be993e006c}{\_com}};\ }
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ std::atomic<bool>\ connected\{\ \textcolor{keyword}{false}\ \};}
+\DoxyCodeLine{00038\ \ \ \ \ std::mutex\ com\_mutex;}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ std::map<int,\ int>\ \_last\_raw\_state;}
+\DoxyCodeLine{00041\ \ \ \ \ std::map<int,\ int>\ \_stable\_state;}
+\DoxyCodeLine{00042\ \ \ \ \ std::map<int,\ std::chrono::steady\_clock::time\_point>\ \_last\_change\_time;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00045\ \ \ \ \ \doxymbox{\hyperlink{class_c_control}{CControl}}();}
+\DoxyCodeLine{00046\ \ \ \ \ \doxymbox{\hyperlink{class_c_control}{\string~CControl}}();}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_control_a4edb6a123e868d9164bf2d9cb39ea39d}{init\_com}}(\textcolor{keywordtype}{int}\ comport\ =\ -\/1);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_c_control_a0bad8e51e54cb6f1e2a7b51d3a3940d3}{get\_data}}(\textcolor{keywordtype}{int}\ type,\ \textcolor{keywordtype}{int}\ channel,\ \textcolor{keywordtype}{int}\&\ result);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_c_control_a13f557815616ef66a8f5dd4b725d8c32}{set\_data}}(\textcolor{keywordtype}{int}\ type,\ \textcolor{keywordtype}{int}\ channel,\ \textcolor{keywordtype}{int}\ val);}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_c_control_aebc5551f1bbf445f2e33f2490e761ba9}{get\_analog}}(\textcolor{keywordtype}{int}\ channel,\ \textcolor{keywordtype}{float}\&\ result);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_c_control_aae08c07c6868f592f30b3dba97f1fa34}{get\_button}}(\textcolor{keywordtype}{int}\ channel);}
+\DoxyCodeLine{00087\ \};}
+
+\end{DoxyCode}

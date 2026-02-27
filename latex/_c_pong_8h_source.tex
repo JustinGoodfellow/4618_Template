@@ -1,0 +1,41 @@
+\doxysection{CPong.\+h}
+\hypertarget{_c_pong_8h_source}{}\label{_c_pong_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}CBase4618.h"{}}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_c_pong_a425f765cd4d48645daa3ca05ad130d35}{CPong}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_c_base4618}{CBase4618}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{class_c_pong_a425f765cd4d48645daa3ca05ad130d35}{CPong}}(cv::Size\ size,\ \textcolor{keywordtype}{int}\ port);}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{class_c_pong_a425f765cd4d48645daa3ca05ad130d35}{CPong}}();}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{class_c_pong_a425f765cd4d48645daa3ca05ad130d35}{\string~CPong}}();}
+\DoxyCodeLine{00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00025\ \ \ \ \ cv::Point\ \doxymbox{\hyperlink{class_c_pong_a867e271b6178c00d3886058b4fecf138}{\_gui}};\ }
+\DoxyCodeLine{00026\ \ \ \ \ cv::Point\ \doxymbox{\hyperlink{class_c_pong_acbdb6034acbc8ff53d038c3715b95b54}{\_ball}};\ }
+\DoxyCodeLine{00027\ \ \ \ \ cv::Point\ \doxymbox{\hyperlink{class_c_pong_abebf9f8205a9ee7ca83ccf2cca264400}{\_velocity}};\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a891fb761a9cb227c615612592382d7a1}{\_velocity\_mult}};\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a26d9ccea9268c6d406557e46f13250db}{\_radius}};\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_c_pong_a786b4bcb524ffeee463658c8aac26242}{\_input}};\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a1ad4ffde19c242c37ae9386fb3b4ba8b}{\_paddle1\_pos}};\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a0296e1b84881c6fa90aba344d3408d9c}{\_paddle2\_pos}};\ }
+\DoxyCodeLine{00033\ \ \ \ \ cv::Rect\ \doxymbox{\hyperlink{class_c_pong_a33b2a3a7c1a9d0ea6eed029b9f926df3}{\_paddle1}};\ }
+\DoxyCodeLine{00034\ \ \ \ \ cv::Rect\ \doxymbox{\hyperlink{class_c_pong_aa2e8b5d4a8cc7dd8d73f40bb3e777bf3}{\_paddle2}};\ }
+\DoxyCodeLine{00035\ \ \ \ \ cv::Rect\ \doxymbox{\hyperlink{class_c_pong_abdce4e2fbff57c5a64cbfaaf660794fc}{\_ball\_hitbox}};\ }
+\DoxyCodeLine{00036\ \ \ \ \ cv::Size\ \doxymbox{\hyperlink{class_c_pong_ad199c4ca1e4dcc77d2c09b75818b9cd3}{\_paddle\_size}};\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a941cbc19dd4acb654f99de6419f270ab}{\_score1}};\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a1087299804facd2193e1fa6fd7c09074}{\_score2}};\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_aad5414567c37ddc2f413ca318388f5ec}{\_game\_over}};\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_ad08209936dbb5c935a6a96e032e0b81b}{\_reset}};\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{float}\ \doxymbox{\hyperlink{class_c_pong_a16820af6365cc36b24df2dcc2359bcba}{\_fps}};\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_pong_a3458476d7ee3d2c8e992491567858026}{\_framecount}};\ }
+\DoxyCodeLine{00043\ \ \ \ \ std::chrono::high\_resolution\_clock::time\_point\ \doxymbox{\hyperlink{class_c_pong_ac7051b65a78f7184c5bde3b7d4a844a2}{\_lastframe}};\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_pong_ab3942dae823017592029ed57d66df3f3}{gpio}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_pong_add99fd46252bf02c13f0b16ecc2579df}{update}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_pong_aa22da7d2802612380a916c5ef16fe86b}{draw}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00066\ \};}
+
+\end{DoxyCode}

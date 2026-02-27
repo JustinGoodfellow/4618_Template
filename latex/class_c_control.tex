@@ -1,0 +1,166 @@
+\doxysection{CControl Class Reference}
+\hypertarget{class_c_control}{}\label{class_c_control}\index{CControl@{CControl}}
+
+
+Sends and receives data to/\+from the control board.  
+
+
+
+
+{\ttfamily \+\#include $<$CControl.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_c_control_a4edb6a123e868d9164bf2d9cb39ea39d}{init\+\_\+com}} (int comport=-\/1)
+\begin{DoxyCompactList}\small\item\em Initializes the COM port for communication. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_c_control_a0bad8e51e54cb6f1e2a7b51d3a3940d3}{get\+\_\+data}} (int type, int channel, int \&result)
+\begin{DoxyCompactList}\small\item\em Gets digital or analog data from the control board. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_c_control_a13f557815616ef66a8f5dd4b725d8c32}{set\+\_\+data}} (int type, int channel, int val)
+\begin{DoxyCompactList}\small\item\em Sets digital or analog data on the control board. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_c_control_aebc5551f1bbf445f2e33f2490e761ba9}{get\+\_\+analog}} (int channel, float \&result)
+\begin{DoxyCompactList}\small\item\em Gets analog data as a \%. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_c_control_aae08c07c6868f592f30b3dba97f1fa34}{get\+\_\+button}} (int channel)
+\begin{DoxyCompactList}\small\item\em Gets the state of a button. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_c_control_aef87fbcfdcd323b1fdcf41be993e006c}\label{class_c_control_aef87fbcfdcd323b1fdcf41be993e006c} 
+\doxymbox{\hyperlink{class_serial}{Serial}} {\bfseries \+\_\+com}
+\begin{DoxyCompactList}\small\item\em \doxylink{class_serial}{Serial} port object for communication. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_control_ab49887252128032c0d0d52d91fcbc993}\label{class_c_control_ab49887252128032c0d0d52d91fcbc993} 
+std::\+atomic$<$ bool $>$ {\bfseries connected} \{ false \}
+\item 
+\Hypertarget{class_c_control_af3cebc8483720b0b4675e00258fc1262}\label{class_c_control_af3cebc8483720b0b4675e00258fc1262} 
+std::\+mutex {\bfseries com\+\_\+mutex}
+\item 
+\Hypertarget{class_c_control_ad7a33199337f24e2a8d4d26df3fbb1d1}\label{class_c_control_ad7a33199337f24e2a8d4d26df3fbb1d1} 
+std::\+map$<$ int, int $>$ {\bfseries \+\_\+last\+\_\+raw\+\_\+state}
+\item 
+\Hypertarget{class_c_control_a1fefa52f43bedef4a2c6772741911619}\label{class_c_control_a1fefa52f43bedef4a2c6772741911619} 
+std::\+map$<$ int, int $>$ {\bfseries \+\_\+stable\+\_\+state}
+\item 
+\Hypertarget{class_c_control_ae806aed251607964205f7acea435af6f}\label{class_c_control_ae806aed251607964205f7acea435af6f} 
+std::\+map$<$ int, std::\+chrono::\+steady\+\_\+clock::\+time\+\_\+point $>$ {\bfseries \+\_\+last\+\_\+change\+\_\+time}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Sends and receives data to/\+from the control board. 
+
+This class is used to initialize the COM port and communicate with the control board.
+
+\begin{DoxyAuthor}{Author}
+Justin Goodfellow 
+\end{DoxyAuthor}
+
+
+\label{doc-func-members}
+\Hypertarget{class_c_control_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_c_control_aebc5551f1bbf445f2e33f2490e761ba9}\index{CControl@{CControl}!get\_analog@{get\_analog}}
+\index{get\_analog@{get\_analog}!CControl@{CControl}}
+\doxysubsubsection{\texorpdfstring{get\_analog()}{get\_analog()}}
+{\footnotesize\ttfamily \label{class_c_control_aebc5551f1bbf445f2e33f2490e761ba9} 
+bool CControl::\+get\+\_\+analog (\begin{DoxyParamCaption}\item[{int}]{channel}{, }\item[{float \&}]{result}{}\end{DoxyParamCaption})}
+
+
+
+Gets analog data as a \%. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em channel} & The channel number to get data from \\
+\hline
+{\em result} & Reference to store the retrieved data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+boolean indicating success or failure 
+\end{DoxyReturn}
+\Hypertarget{class_c_control_aae08c07c6868f592f30b3dba97f1fa34}\index{CControl@{CControl}!get\_button@{get\_button}}
+\index{get\_button@{get\_button}!CControl@{CControl}}
+\doxysubsubsection{\texorpdfstring{get\_button()}{get\_button()}}
+{\footnotesize\ttfamily \label{class_c_control_aae08c07c6868f592f30b3dba97f1fa34} 
+bool CControl::\+get\+\_\+button (\begin{DoxyParamCaption}\item[{int}]{channel}{}\end{DoxyParamCaption})}
+
+
+
+Gets the state of a button. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em channel} & The channel number of the button \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+boolean indicating if the button is pressed 
+\end{DoxyReturn}
+\Hypertarget{class_c_control_a0bad8e51e54cb6f1e2a7b51d3a3940d3}\index{CControl@{CControl}!get\_data@{get\_data}}
+\index{get\_data@{get\_data}!CControl@{CControl}}
+\doxysubsubsection{\texorpdfstring{get\_data()}{get\_data()}}
+{\footnotesize\ttfamily \label{class_c_control_a0bad8e51e54cb6f1e2a7b51d3a3940d3} 
+bool CControl::\+get\+\_\+data (\begin{DoxyParamCaption}\item[{int}]{type}{, }\item[{int}]{channel}{, }\item[{int \&}]{result}{}\end{DoxyParamCaption})}
+
+
+
+Gets digital or analog data from the control board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & The type of data to get (digital or analog) \\
+\hline
+{\em channel} & The channel number to get data from \\
+\hline
+{\em result} & Reference to store the retrieved data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+boolean indicating success or failure 
+\end{DoxyReturn}
+\Hypertarget{class_c_control_a4edb6a123e868d9164bf2d9cb39ea39d}\index{CControl@{CControl}!init\_com@{init\_com}}
+\index{init\_com@{init\_com}!CControl@{CControl}}
+\doxysubsubsection{\texorpdfstring{init\_com()}{init\_com()}}
+{\footnotesize\ttfamily \label{class_c_control_a4edb6a123e868d9164bf2d9cb39ea39d} 
+void CControl::\+init\+\_\+com (\begin{DoxyParamCaption}\item[{int}]{comport}{ = {\ttfamily -\/1}}\end{DoxyParamCaption})}
+
+
+
+Initializes the COM port for communication. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em comport} & The number of the COM port to initialize \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+nothing to return 
+\end{DoxyReturn}
+\Hypertarget{class_c_control_a13f557815616ef66a8f5dd4b725d8c32}\index{CControl@{CControl}!set\_data@{set\_data}}
+\index{set\_data@{set\_data}!CControl@{CControl}}
+\doxysubsubsection{\texorpdfstring{set\_data()}{set\_data()}}
+{\footnotesize\ttfamily \label{class_c_control_a13f557815616ef66a8f5dd4b725d8c32} 
+bool CControl::\+set\+\_\+data (\begin{DoxyParamCaption}\item[{int}]{type}{, }\item[{int}]{channel}{, }\item[{int}]{val}{}\end{DoxyParamCaption})}
+
+
+
+Sets digital or analog data on the control board. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & The type of data to set (digital or analog) \\
+\hline
+{\em channel} & The channel number to set data on \\
+\hline
+{\em val} & The value to set \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+boolean indicating success or failure 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CControl.\+h\item 
+CControl.\+cpp\end{DoxyCompactItemize}

@@ -25,6 +25,7 @@
 #include "CBase4618.h"
 #include "CSketch.h"
 #include "CPong.h"
+#include "CSpaceInvaderGame.h"
 
 // Must include Windows.h after Winsock2.h, so Serial must be included after Client/Server
 #include "Serial.h" 
@@ -491,6 +492,8 @@ void lab5()
 ////////////////////////////////////////////////////////////////
 void lab6()
 {
+	CSpaceInvaderGame spaceinvaders(cv::Size(1280, 720), 3);)
+    spaceinvaders.run();
 }
 
 void print_menu()

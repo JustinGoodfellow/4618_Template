@@ -1,0 +1,30 @@
+\doxysection{CSketch.\+h}
+\hypertarget{_c_sketch_8h_source}{}\label{_c_sketch_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}CBase4618.h"{}}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}{CSketch}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_c_base4618}{CBase4618}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}{CSketch}}(cv::Size\ size,\ \textcolor{keywordtype}{int}\ port);}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}{CSketch}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}{\string~CSketch}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//cv::Point\ \_canvas;\ ///<\ The\ current\ position\ of\ the\ "{}pen"{}\ on\ the\ canvas}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//cv::Point\ \_gui;\ ///<\ The\ position\ of\ the\ GUI\ elements\ on\ the\ canvas}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//cv::Point2f\ \_input;\ ///<\ The\ current\ input\ values\ from\ the\ control\ board\ for\ x\ and\ y\ directions}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \_xcanvas,\ \_ycanvas;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{int}\ \_xgui,\ \_ygui;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{float}\ \_xinput,\ \_yinput;}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_sketch_a42f05f86f3a49d1b358bee738b66761f}{\_shake}};\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_sketch_ad1d9c5efb728272b1e2e1b07a1eb0a80}{\_reset}};\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_c_sketch_accdd6ac88a49599dba84b3e75388910d}{\_colour\_change}};\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{class_c_sketch_ad470bcc18dc776ab3b9ed8f4ffba3a5b}{\_last\_button}};\ }
+\DoxyCodeLine{00035\ \ \ \ \ cv::Scalar\ \doxymbox{\hyperlink{class_c_sketch_a6936f00f843ddc17763267680f274fb8}{\_colour}};\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_sketch_a91200cd46e19e571c3ace063261a8d84}{gpio}}(\textcolor{keywordtype}{void});\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_sketch_a4518681304f48a32a92109605116a9f0}{update}}(\textcolor{keywordtype}{void});\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_c_sketch_a6816916717792624e922cff8f647eb03}{draw}}(\textcolor{keywordtype}{void});\ }
+\DoxyCodeLine{00039\ \};}
+
+\end{DoxyCode}

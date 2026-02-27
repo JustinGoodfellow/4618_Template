@@ -1,0 +1,174 @@
+\doxysection{CSketch Class Reference}
+\hypertarget{class_c_sketch}{}\label{class_c_sketch}\index{CSketch@{CSketch}}
+
+
+Etch-\/a-\/\+Sketch program.  
+
+
+
+
+{\ttfamily \+\#include $<$CSketch.\+h$>$}
+
+Inheritance diagram for CSketch:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_c_sketch}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}{CSketch}} (cv::\+\+Size size, int port)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_c_sketch}{CSketch} class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_c_base4618}{CBase4618}}}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_c_base4618_a0fbf5fc63c1702453470c01f19a4bdfc}{run}} (void)
+\begin{DoxyCompactList}\small\item\em Runs the main program loop and handles exit conditions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_c_sketch_a91200cd46e19e571c3ace063261a8d84}{gpio}} (void)
+\begin{DoxyCompactList}\small\item\em Method to read inputs from the control board and update internal state. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_c_sketch_a4518681304f48a32a92109605116a9f0}{update}} (void)
+\begin{DoxyCompactList}\small\item\em Method to update the position and state of the Etch-\/a-\/\+Sketch. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_c_sketch_a6816916717792624e922cff8f647eb03}{draw}} (void)
+\begin{DoxyCompactList}\small\item\em Method to draw on the canvas based on the current state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_c_sketch_ad85cb3dd4f5d7dbe9ffbd5bdd63cc7d8}\label{class_c_sketch_ad85cb3dd4f5d7dbe9ffbd5bdd63cc7d8} 
+int {\bfseries \+\_\+xcanvas}
+\item 
+\Hypertarget{class_c_sketch_ac4764b7855a8ce44763a4594747a0ee1}\label{class_c_sketch_ac4764b7855a8ce44763a4594747a0ee1} 
+int {\bfseries \+\_\+ycanvas}
+\item 
+\Hypertarget{class_c_sketch_a243b553c4872486fdc918f5b3d228473}\label{class_c_sketch_a243b553c4872486fdc918f5b3d228473} 
+int {\bfseries \+\_\+xgui}
+\item 
+\Hypertarget{class_c_sketch_aa1490d128d4aea76652b46afc55a9f81}\label{class_c_sketch_aa1490d128d4aea76652b46afc55a9f81} 
+int {\bfseries \+\_\+ygui}
+\item 
+\Hypertarget{class_c_sketch_ac5367fdaac2abf00cddef986df600bc2}\label{class_c_sketch_ac5367fdaac2abf00cddef986df600bc2} 
+float {\bfseries \+\_\+xinput}
+\item 
+\Hypertarget{class_c_sketch_abd3e6d8cb9728db6622c263b47cbbb46}\label{class_c_sketch_abd3e6d8cb9728db6622c263b47cbbb46} 
+float {\bfseries \+\_\+yinput}
+\item 
+\Hypertarget{class_c_sketch_a42f05f86f3a49d1b358bee738b66761f}\label{class_c_sketch_a42f05f86f3a49d1b358bee738b66761f} 
+int {\bfseries \+\_\+shake}
+\begin{DoxyCompactList}\small\item\em The current input value from the accelerometer for shake detection. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_sketch_ad1d9c5efb728272b1e2e1b07a1eb0a80}\label{class_c_sketch_ad1d9c5efb728272b1e2e1b07a1eb0a80} 
+int {\bfseries \+\_\+reset}
+\begin{DoxyCompactList}\small\item\em Flag to indicate whether the canvas should be reset. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_sketch_accdd6ac88a49599dba84b3e75388910d}\label{class_c_sketch_accdd6ac88a49599dba84b3e75388910d} 
+int {\bfseries \+\_\+colour\+\_\+change}
+\begin{DoxyCompactList}\small\item\em Flag to indicate whether the colour should be changed. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_sketch_ad470bcc18dc776ab3b9ed8f4ffba3a5b}\label{class_c_sketch_ad470bcc18dc776ab3b9ed8f4ffba3a5b} 
+bool {\bfseries \+\_\+last\+\_\+button}
+\begin{DoxyCompactList}\small\item\em The last state of the colour change button. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_sketch_a6936f00f843ddc17763267680f274fb8}\label{class_c_sketch_a6936f00f843ddc17763267680f274fb8} 
+cv::\+\+Scalar {\bfseries \+\_\+colour}
+\begin{DoxyCompactList}\small\item\em The current colour of the "{}pen"{} on the canvas. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_c_base4618}{CBase4618}}}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{class_c_base4618_ae50fe45d1324a09152abce2a471c67ad}{gpio\+Loop}} (void)
+\begin{DoxyCompactList}\small\item\em Creates a thread for \doxylink{class_c_base4618_a54197971d032b46abe19635548e5eacb}{gpio()} to run in a loop. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_c_base4618_aa0b5ddfee7de9533b34fc2cc368b11ef}{update\+Loop}} ()
+\begin{DoxyCompactList}\small\item\em Creates a thread for \doxylink{class_c_base4618_a082aa4238d5a45c957eba24aea867837}{update()} to run in a loop. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \doxymbox{\hyperlink{class_c_base4618}{CBase4618}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_c_control}{CControl}} \doxymbox{\hyperlink{class_c_base4618_aa07dc8a46156de408c94acf90f46043a}{control}}
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_c_sketch}{CSketch} class. \end{DoxyCompactList}\item 
+cv::\+\+Mat {\bfseries \+\_\+canvas}
+\begin{DoxyCompactList}\small\item\em The canvas for drawing. \end{DoxyCompactList}\item 
+std::\+atomic$<$ bool $>$ {\bfseries \+\_\+running} \{ true \}
+\begin{DoxyCompactList}\small\item\em Flag to indicate whether the program is running. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Etch-\/a-\/\+Sketch program. 
+
+This class implements an Etch-\/a-\/\+Sketch program
+
+\begin{DoxyAuthor}{Author}
+Justin Goodfellow 
+\end{DoxyAuthor}
+
+
+\label{doc-constructors}
+\Hypertarget{class_c_sketch_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2}\index{CSketch@{CSketch}!CSketch@{CSketch}}
+\index{CSketch@{CSketch}!CSketch@{CSketch}}
+\doxysubsubsection{\texorpdfstring{CSketch()}{CSketch()}}
+{\footnotesize\ttfamily \label{class_c_sketch_aa091fa1b61ee76c22ec89ee6a4dcb3d2} 
+CSketch::\+\+CSketch (\begin{DoxyParamCaption}\item[{cv::\+\+Size}]{size}{ = {\ttfamily cv:\+:\+Size(500,~500)}, }\item[{int}]{port}{ = {\ttfamily 3}}\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_c_sketch}{CSketch} class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em size} & The size of the canvas for the Etch-\/a-\/\+Sketch \\
+\hline
+{\em port} & The COM port number for communication with the control board \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_c_sketch_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_c_sketch_a6816916717792624e922cff8f647eb03}\index{CSketch@{CSketch}!draw@{draw}}
+\index{draw@{draw}!CSketch@{CSketch}}
+\doxysubsubsection{\texorpdfstring{draw()}{draw()}}
+{\footnotesize\ttfamily \label{class_c_sketch_a6816916717792624e922cff8f647eb03} 
+void CSketch::\+draw (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Method to draw on the canvas based on the current state. 
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_c_base4618_aeb4abcee37a19c0827075ec4c8ef7003}{CBase4618}}.
+
+\Hypertarget{class_c_sketch_a91200cd46e19e571c3ace063261a8d84}\index{CSketch@{CSketch}!gpio@{gpio}}
+\index{gpio@{gpio}!CSketch@{CSketch}}
+\doxysubsubsection{\texorpdfstring{gpio()}{gpio()}}
+{\footnotesize\ttfamily \label{class_c_sketch_a91200cd46e19e571c3ace063261a8d84} 
+void CSketch::\+gpio (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Method to read inputs from the control board and update internal state. 
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_c_base4618_a54197971d032b46abe19635548e5eacb}{CBase4618}}.
+
+\Hypertarget{class_c_sketch_a4518681304f48a32a92109605116a9f0}\index{CSketch@{CSketch}!update@{update}}
+\index{update@{update}!CSketch@{CSketch}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_c_sketch_a4518681304f48a32a92109605116a9f0} 
+void CSketch::\+update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Method to update the position and state of the Etch-\/a-\/\+Sketch. 
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_c_base4618_a082aa4238d5a45c957eba24aea867837}{CBase4618}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CSketch.\+h\item 
+CSketch.\+cpp\end{DoxyCompactItemize}
