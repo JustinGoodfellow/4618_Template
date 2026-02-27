@@ -4,7 +4,7 @@
 class CMissile : public CGameObject
 {
 public:
-	CMissile(cv::Size size);
+	CMissile(cv::Point2f pos, cv::Point2f vel);
 	CMissile();
 	~CMissile();
 };

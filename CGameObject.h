@@ -1,5 +1,4 @@
 #pragma once
-#include "cvui.h"
 
 class CGameObject
 {
@@ -9,7 +8,7 @@ protected:
 	cv::Rect _shape;
 	int _lives;
 public:
-	void move();
+	void move(float time);
 	bool collide(CGameObject& obj);
 	bool collide_wall(cv::Size board);
 	void hit();

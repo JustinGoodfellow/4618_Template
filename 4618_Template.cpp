@@ -492,7 +492,7 @@ void lab5()
 ////////////////////////////////////////////////////////////////
 void lab6()
 {
-	CSpaceInvaderGame spaceinvaders(cv::Size(1280, 720), 3);)
+	CSpaceInvaderGame spaceinvaders(cv::Size(1280, 720), 3);
     spaceinvaders.run();
 }
 

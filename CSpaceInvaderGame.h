@@ -15,8 +15,12 @@ private:
 	std::vector<CInvader> _invaders;
 	std::vector<CMissile> _missiles;
 	int _score;
-	int _fire_button;
-	int _reset_button;
+	int _fire;
+	int _reset;
+	float _input;
+	float _delta_t;
+	float _fps;
+	std::chrono::high_resolution_clock::time_point _lastframe;
 
 	void gpio(void);
 	void update(void);
