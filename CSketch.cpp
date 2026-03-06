@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CSketch.h"
 #include "cvui.h"
 #include <thread>

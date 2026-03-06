@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CControl.h"
 #include <chrono>
 #include <thread>

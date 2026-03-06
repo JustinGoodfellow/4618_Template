@@ -7,7 +7,6 @@
  * @version 0.1 -- 28 October 2008
  */
 
-#include "stdafx.h"
 #include <iostream>
 
 using namespace std;

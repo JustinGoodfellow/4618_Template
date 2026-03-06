@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CGameObject.h"
 
 void CGameObject::move(float time)

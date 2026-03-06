@@ -2,7 +2,7 @@
 // Prepared for BCIT ELEX4618, May 2017, by Craig Hennessey
 // Updated April, 2022
 ///////////////////////////////////////////////////////////////////
-#include "stdafx.h" // remove for PI version
+// remove for PI version
 
 #include "server.h"
 

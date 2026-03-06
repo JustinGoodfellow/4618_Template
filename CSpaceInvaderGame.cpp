@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CSpaceInvaderGame.h"
 #include <atomic>
 #include "cvui.h"

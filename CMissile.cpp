@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CMissile.h"
 
 CMissile::CMissile(cv::Point2f pos, cv::Point2f vel)

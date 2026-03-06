@@ -5,7 +5,6 @@
 // NOTE: Unzip and place in the parent folder before your lab folders
 // i.e. you have \4618\opencv and then \4618\Labs
 ////////////////////////////////////////////////////////////////
-#include "stdafx.h"
 
 // Add simple GUI elements
 #define CVUI_DISABLE_COMPILATION_NOTICES

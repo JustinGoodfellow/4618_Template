@@ -1,4 +1,3 @@
-#include "stdafx.h"
 #include "CPong.h"
 #include "cvui.h"
 #include <chrono>
