@@ -22,6 +22,8 @@ CSpaceInvaderGame::CSpaceInvaderGame(cv::Size size, int port)
 	_input = 0.f;
 	_delta_t = 0.f;
 	_lastframe = std::chrono::high_resolution_clock::now();
+	_anim_timer = 0.f;
+	_frame = false;
 }
 
 CSpaceInvaderGame::CSpaceInvaderGame() : CSpaceInvaderGame(cv::Size(1280, 720), 3)
@@ -48,18 +50,35 @@ void CSpaceInvaderGame::init_invaders(void)
 	}
 }
 
+//void CSpaceInvaderGame::gpio(void)
+//{
+//	control.get_analog(JOYX_CHAN, _input);
+//	if (control.get_button(BUTTON1_CHAN))
+//	{
+//		std::lock_guard<std::mutex> lock(_reset_game_mutex);
+//		_reset = 1;
+//	}
+//	if (control.get_button(BUTTON2_CHAN))
+//	{
+//		std::lock_guard<std::mutex> lock(_fire_mutex);
+//		_fire = 1;
+//	}
+//}
+
 void CSpaceInvaderGame::gpio(void)
 {
 	control.get_analog(JOYX_CHAN, _input);
+
 	if (control.get_button(BUTTON1_CHAN))
 	{
 		std::lock_guard<std::mutex> lock(_reset_game_mutex);
 		_reset = 1;
 	}
-	if (control.get_button(BUTTON2_CHAN))
+
 	{
 		std::lock_guard<std::mutex> lock(_fire_mutex);
-		_fire = 1;
+		control.get_data(DIGITAL, BUTTON2_CHAN, _fire);
+		_fire = _fire ? 0 : 1;
 	}
 }
 
@@ -71,16 +90,36 @@ void CSpaceInvaderGame::update(void)
 		std::cout << "\nRESET";
 		_reset = 0;
 	}
-	if(_fire)
+
+	_fire_cooldown -= _delta_t;
+	if (_fire_cooldown < 0.f)
+		_fire_cooldown = 0.f;
+
+	//if(_fire)
+	//{
+	//	std::lock_guard<std::mutex> lock(_fire_mutex);
+
+	//	CMissile player_missile(cv::Point2f(_ship.get_pos().x + 40.f, _ship.get_pos().y - 20.f), cv::Point2f(0.f, -MISSILE_SPEED));
+	//	_missiles.push_back(player_missile);
+
+	//	std::cout << "\nFIRE";
+	//	_fire = 0;
+	//}
+
+	if (_fire && _fire_cooldown <= 0.0f)
 	{
 		std::lock_guard<std::mutex> lock(_fire_mutex);
 
-		CMissile player_missile(cv::Point2f(_ship.get_pos().x + 40.f, _ship.get_pos().y - 20.f), cv::Point2f(0.f, -MISSILE_SPEED));
+		CMissile player_missile(
+			cv::Point2f(_ship.get_pos().x + 40.f, _ship.get_pos().y - 20.f),
+			cv::Point2f(0.f, -300.f)
+		);
+
 		_missiles.push_back(player_missile);
 
-		std::cout << "\nFIRE";
-		_fire = 0;
+		_fire_cooldown = _fire_delay;
 	}
+
 	if(_input < 45.f)
 	{
 		_ship.set_pos(cv::Point2f(_ship.get_pos().x - 5.f, _ship.get_pos().y));
@@ -203,9 +242,17 @@ void CSpaceInvaderGame::draw(void)
 	}
 
 	_ship.draw(_canvas);
+
+	_anim_timer += _delta_t;
+	if (_anim_timer > 1.f)
+	{
+		_frame = !_frame;
+		_anim_timer = 0.f;
+	}
+
 	for (auto& invader : _invaders)
 	{
-		invader.draw(_canvas);
+		invader.draw(_canvas, _frame);
 	}
 	for(auto& missile : _missiles)
 	{
