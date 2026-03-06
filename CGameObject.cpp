@@ -8,16 +8,32 @@ void CGameObject::move(float time)
 
 bool CGameObject::collide(CGameObject& obj)
 {
-	return false;
+	cv::Rect overlap = _shape & obj._shape;
+	if(overlap.area() > 0)
+	{
+		return true;
+	}
+	else
+		return false;
 }
 
 bool CGameObject::collide_wall(cv::Size board)
 {
-	return false;
+	if(_position.y <= 0 || _position.y + _shape.height >= board.height)
+	{
+		return true;
+	}
+	else if (_position.x <= 0 || _position.x + _shape.width >= board.width)
+	{
+		return true;
+	}
+	else
+		return false;
 }
 
 void CGameObject::hit()
 {
+	_lives--;
 }
 
 void CGameObject::draw(cv::Mat& im)

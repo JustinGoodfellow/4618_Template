@@ -21,6 +21,7 @@ private:
 	float _delta_t;
 	float _fps;
 	std::chrono::high_resolution_clock::time_point _lastframe;
+	void init_invaders(void);
 
 	void gpio(void);
 	void update(void);
